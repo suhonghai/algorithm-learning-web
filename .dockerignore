@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+logs
+*.log
+.DS_Store
+.DS_Store
+test
+mobile-check.json
+docs
+.claude
