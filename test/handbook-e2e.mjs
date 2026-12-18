@@ -186,8 +186,10 @@ async function main() {
     const card = document.querySelector('.hb-problem[data-no="${targetNo}"]');
     if (!card) return null;
     const r = card.getBoundingClientRect();
-    const head = document.querySelector('.app-header').getBoundingClientRect();
-    return { top: r.top, headBottom: head.bottom, scrollY: window.scrollY };
+    // 手册页不显示全局顶栏（用它自己那条窄栏），窄栏也没显示时上方就是空的
+    const bar = document.querySelector('.app-header') || document.querySelector('.hb-phone-bar');
+    const headBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+    return { top: r.top, headBottom: headBottom, scrollY: window.scrollY };
   })()`)
   check(
     '点菜单题号后右侧滚动到位（顶部贴近视口且不被顶栏遮挡）',

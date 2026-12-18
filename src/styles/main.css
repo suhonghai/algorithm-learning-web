@@ -241,6 +241,12 @@ select {
   color: var(--text);
 }
 
+/* ⇄ 首页 / 模式 快捷切换按钮：默认只在手机窄栏上出现（见 ≤767px 的媒体查询），
+   电脑上顶栏本来就有「模式」链接，多一个按钮反而挤。 */
+.switch-btn {
+  display: none;
+}
+
 .app-main {
   flex: 1;
   min-height: 0;
@@ -323,6 +329,14 @@ select {
 .btn-sm {
   padding: 4px 9px;
   font-size: 12px;
+}
+/* 超时下拉：原来是行内样式，挪成类，手机上才好放大 */
+.timeout-select {
+  padding: 5px 6px;
+}
+/* 超时下拉旁边的可见标签：手机 / 平板才显示，电脑端保持原样 */
+.toolbar-label {
+  display: none;
 }
 
 .panel {
@@ -732,6 +746,13 @@ select {
   outline: none;
 }
 
+/* 栏目里的小注（原来也是行内样式，手机上要提到 12px） */
+.col-note {
+  font-weight: 400;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
 .run-status {
   padding: 8px 12px;
   border-top: 1px solid var(--border);
@@ -844,54 +865,6 @@ select {
   overflow: auto;
 }
 
-/* diff */
-.diff-view {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.65;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: auto;
-  max-height: 420px;
-  background: var(--bg-code);
-}
-.diff-row {
-  display: grid;
-  grid-template-columns: 34px 34px 1fr;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.diff-row .ln {
-  text-align: right;
-  padding-right: 6px;
-  color: var(--text-faint);
-  user-select: none;
-  font-size: 11px;
-  border-right: 1px solid var(--border);
-}
-.diff-row .sign {
-  text-align: center;
-  user-select: none;
-}
-.diff-row .code {
-  padding-left: 8px;
-  overflow-wrap: anywhere;
-}
-.diff-row.same .code {
-  color: var(--text-dim);
-}
-.diff-row.add {
-  background: var(--green-soft);
-}
-.diff-row.add .sign {
-  color: var(--green);
-}
-.diff-row.del {
-  background: var(--red-soft);
-}
-.diff-row.del .sign {
-  color: var(--red);
-}
 
 .tabs {
   display: flex;
@@ -916,6 +889,15 @@ select {
 .tabs button:hover {
   color: var(--text);
 }
+/* 右栏只剩「测试结果」一项，tab 栏退化成静态标题 */
+.tabs .tab-label {
+  padding: 9px 12px;
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: -1px;
+}
 
 /* ---------------- 精讲手册页（新版：左菜单 + 右全部题目） ---------------- */
 
@@ -936,8 +918,8 @@ select {
 
 .hb-side {
   position: sticky;
-  top: calc(var(--hb-head, 60px) + 12px);
-  max-height: calc(100vh - var(--hb-head, 60px) - 28px);
+  top: calc(var(--hb-head, 0px) + 12px);
+  max-height: calc(100vh - var(--hb-head, 0px) - var(--hb-bar, 0px) - 28px);
   overflow-y: auto;
   overscroll-behavior: contain;
   border-right: 1px solid var(--border);
@@ -1106,6 +1088,34 @@ select {
   display: none;
 }
 
+/* 抽屉 / 左栏顶部的「站点导航」（全局顶栏在手册页隐藏了，这里补入口） */
+.hb-site-nav {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.hb-site-nav-title {
+  font-size: 12px;
+  color: var(--text-faint);
+  padding: 2px 6px 4px;
+}
+.hb-site-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--text);
+  border-radius: 5px;
+  font-size: 13.5px;
+}
+.hb-site-link:hover {
+  background: var(--bg-elev-2);
+  color: var(--accent);
+  text-decoration: none;
+}
+
 /* ---------------- 右侧正文 ---------------- */
 
 .hb-main {
@@ -1148,7 +1158,7 @@ select {
 
 .hb-group {
   margin-bottom: 34px;
-  scroll-margin-top: calc(var(--hb-head, 60px) + 14px);
+  scroll-margin-top: calc(var(--hb-head, 0px) + var(--hb-bar, 0px) + 14px);
 }
 .hb-group-head {
   padding: 14px 16px;
@@ -1202,7 +1212,7 @@ select {
   background: var(--bg-elev);
   padding: 16px 18px;
   margin-bottom: 16px;
-  scroll-margin-top: calc(var(--hb-head, 60px) + 14px);
+  scroll-margin-top: calc(var(--hb-head, 0px) + var(--hb-bar, 0px) + 14px);
 }
 .hb-problem.is-flash {
   animation: hb-flash 1.5s ease-out;
@@ -1516,7 +1526,7 @@ select {
     align-items: center;
     gap: 10px;
     position: sticky;
-    top: var(--hb-head, 60px);
+    top: var(--hb-head, 0px);
     z-index: 40;
     margin: -12px -12px 12px;
     padding: 8px 12px;
@@ -1532,7 +1542,8 @@ select {
     color: var(--text);
   }
   .hb-menu-toggle,
-  .hb-theme-btn {
+  .hb-theme-btn,
+  .hb-switch-btn {
     flex: none;
     width: 44px;
     height: 44px;
@@ -1548,7 +1559,8 @@ select {
     cursor: pointer;
   }
   .hb-menu-toggle:hover,
-  .hb-theme-btn:hover {
+  .hb-theme-btn:hover,
+  .hb-switch-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -1683,5 +1695,291 @@ select {
   .hb-side,
   .hb-to-top {
     transition: none;
+  }
+}
+
+/* ============================================================
+   手机 / 平板适配
+   ------------------------------------------------------------
+   电脑（≥1024px）沿用上面所有默认样式，这里一个像素都不改。
+   断点：≤1023px 平板+手机通用，768–1023px 平板，≤767px 手机。
+   ============================================================ */
+
+/* 手机抽屉已下线：首页不再有侧滑菜单，顶栏直接给导航和搜索。 */
+
+/* ---------------- 平板 + 手机共用 ---------------- */
+@media (max-width: 1023px) {
+  /* 顶栏：能点的地方至少 44px，输入框字号 16px（iOS 一点就放大整页） */
+  .brand {
+    min-height: 44px;
+  }
+  .nav-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+  }
+  .global-search input {
+    height: 44px;
+    font-size: 16px;
+    padding: 0 11px 0 32px;
+  }
+  .global-search .clear-btn {
+    padding: 6px 10px;
+  }
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+  }
+
+  /* 字号下限 12px */
+  .badge {
+    font-size: 12px;
+  }
+  .kw-chip {
+    font-size: 12px;
+  }
+  .test-item .ti-time,
+  .test-item .row .v,
+  .test-item .ti-error,
+  .test-item .ti-logs,
+  .tab-label,
+  .col-note {
+    font-size: 12px;
+  }
+
+  /* 按钮 / 标签页 / 开关：手指要能点准 */
+  .btn,
+  .btn-sm {
+    min-height: 44px;
+  }
+  .tabs button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .switch {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .switch input {
+    width: 18px;
+    height: 18px;
+  }
+  .editor-toolbar select.btn {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 0 10px;
+  }
+  .col-head > a.badge {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+  }
+
+  /* 模式页：每行至少 44px */
+  .problem-row {
+    min-height: 44px;
+  }
+
+  /* 首页：卡片网格 */
+  .pattern-grid {
+    gap: 12px;
+  }
+
+  /* Monaco 的隐藏输入框：iOS 聚焦小于 16px 的输入框会把整页放大，
+     这两个是 Monaco 内部元素（透明、不可见），只调字号和可点高度，不动 Monaco 配置 */
+  .monaco-editor textarea.inputarea,
+  .monaco-editor textarea.iPadShowKeyboard {
+    font-size: 16px;
+  }
+  .monaco-editor textarea.iPadShowKeyboard {
+    min-height: 44px;
+  }
+
+  /* 超时下拉旁边的可见标签（电脑端不显示，避免动到已验收的排版） */
+  .toolbar-label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+}
+
+/* ---------------- 平板 768–1023px ---------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 顶栏保持横排，别换行 */
+  .app-header {
+    flex-wrap: nowrap;
+    height: var(--header-h);
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .global-search {
+    width: min(240px, 28vw);
+  }
+
+  /* 首页：两列卡片 */
+  .pattern-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 题目页：左「题目描述」右「编辑器」，「测试结果」放下面整行 */
+  .problem-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    height: auto;
+    padding: 14px 16px;
+  }
+  .problem-layout > .col:last-child {
+    grid-column: 1 / -1;
+  }
+  .editor-host {
+    height: 420px;
+    min-height: 420px;
+  }
+}
+
+/* ---------------- 手机 ≤767px ---------------- */
+@media (max-width: 767px) {
+  /* 顶栏排成两行：第一行 logo + ⇄ + 主题，第二行「模式 / 精讲手册」+ 搜索。
+     侧滑菜单下线后，导航和搜索直接回到顶栏，避免手机上无处可搜、无处可跳。 */
+  .app-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px 10px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 14.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2px;
+  }
+  .nav-links a {
+    padding: 0 10px;
+  }
+  .global-search {
+    display: flex;
+    flex: 1 1 140px;
+    min-width: 0;
+    width: auto;
+  }
+  /* ⇄ 首页 / 模式 快捷切换：只在手机窄栏上出现。
+     电脑上顶栏本来就有「模式」链接，这个按钮多余，所以默认藏起来。 */
+  .switch-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .switch-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .container {
+    padding: 16px 16px 48px;
+  }
+  .hero {
+    padding: 16px 0 10px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .pattern-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .problem-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .problem-row .pr-tags {
+    margin-left: auto;
+  }
+
+  /* 题目页 */
+  .problem-layout {
+    padding: 12px 12px 40px;
+    gap: 12px;
+  }
+  .editor-host {
+    height: 320px;
+    min-height: 320px;
+  }
+  .editor-toolbar {
+    gap: 8px;
+    padding: 10px;
+  }
+  .col-head {
+    padding: 8px 11px;
+  }
+
+  /* 题目描述收起成一条摘要条 */
+  .desc-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .desc-summary .ds-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+  }
+  .desc-summary .ds-meta {
+    flex: none;
+    color: var(--text-faint);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .desc-summary .ds-caret {
+    flex: none;
+    color: var(--text-dim);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+
+/* 手册页桌面端的主题切换：全局顶栏在这一页隐藏了，窄栏又只在手机上显示，
+   所以桌面/平板上必须在这里给一个入口。 */
+.hb-theme-toggle {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.hb-theme-toggle:hover {
+  color: var(--text);
+}
+@media (max-width: 767px) {
+  .hb-theme-toggle {
+    display: none;
   }
 }

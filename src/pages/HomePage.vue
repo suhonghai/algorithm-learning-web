@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { allPatterns, searchProblems, stageDistribution, DATA_SOURCE } from '../utils/data.js'
+import { allPatterns, searchProblems, stageDistribution } from '../utils/data.js'
 import { searchKeyword } from '../composables/useStore.js'
 
 const patterns = allPatterns()
@@ -22,10 +22,6 @@ function distOf(p) {
       <p>
         拒绝题海战术。每个模式先讲清「核心思想 + 识别关键词」，再配精选经典题，
         在浏览器里直接写 JS、跑测试用例、与参考答案逐行对比。
-        <template v-if="DATA_SOURCE === 'mock'">
-          <br />
-          <span class="badge badge-muted">当前为 Mock 数据，题目子集用于前端联调</span>
-        </template>
       </p>
     </section>
 

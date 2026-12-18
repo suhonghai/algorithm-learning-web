@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { findProblem, difficultyClass } from '../utils/data.js'
 import { templateCodeFor, canPractice as canPracticeOf } from '../utils/practice.js'
@@ -14,7 +14,6 @@ import {
 } from '../composables/useStore.js'
 import CodeEditor from '../components/CodeEditor.vue'
 import TestResultList from '../components/TestResultList.vue'
-import DiffPanel from '../components/DiffPanel.vue'
 
 const route = useRoute()
 
@@ -25,7 +24,6 @@ const problem = computed(() => findProblem(route.params.id))
 const practice = ref(false)
 const code = ref('')
 const showReference = ref(false)
-const rightTab = ref('tests')
 const loading = ref(false)
 const results = ref([])
 const status = ref(null) // { type: 'ok'|'err'|'busy', text }
@@ -150,6 +148,30 @@ const testModes = computed(() => {
 
 const CHECK_LABEL = { return: '比较返回值', mutate: '原地修改', class: '实例方法' }
 
+/* ---------------- 手机端：题目描述默认收起 ----------------
+   手机上首屏很宝贵，描述默认折成一条摘要条（标题 + 题号 + 难度），
+   点一下展开；平板和电脑保持原来的整段显示。 */
+const NARROW = '(max-width: 767px)'
+const isNarrow = ref(false)
+const descOpen = ref(false)
+let mq = null
+
+function syncNarrow(e) {
+  isNarrow.value = e.matches
+}
+
+onMounted(() => {
+  mq = window.matchMedia(NARROW)
+  isNarrow.value = mq.matches
+  mq.addEventListener('change', syncNarrow)
+})
+
+onBeforeUnmount(() => {
+  if (mq) mq.removeEventListener('change', syncNarrow)
+})
+
+const descCollapsed = computed(() => isNarrow.value && !descOpen.value)
+
 const testModeHint = computed(() => {
   const modes = testModes.value
   if (modes.includes('mutate')) {
@@ -178,7 +200,12 @@ const testModeHint = computed(() => {
           >LeetCode ↗</a
         >
       </div>
-      <div class="col-body desc-block">
+      <button v-if="isNarrow" class="desc-summary" @click="descOpen = !descOpen">
+        <span class="ds-title">{{ problem.title }}</span>
+        <span class="ds-meta">#{{ problem.leetcodeNo }} · {{ problem.difficulty }}</span>
+        <span class="ds-caret">{{ descOpen ? '收起 ▲' : '展开 ▼' }}</span>
+      </button>
+      <div class="col-body desc-block" v-show="!descCollapsed">
         <div class="problem-title-row">
           <h1>{{ problem.title }}</h1>
           <span class="badge" :class="difficultyClass(problem.difficulty)">{{ problem.difficulty }}</span>
@@ -245,7 +272,12 @@ const testModeHint = computed(() => {
           练习模式
         </label>
 
-        <select v-model.number="timeout" class="btn" style="padding: 5px 6px" title="单条用例超时时间">
+        <span class="toolbar-label">单条超时</span>
+        <select
+          v-model.number="timeout"
+          class="btn timeout-select"
+          title="单条用例的执行上限，防止死循环卡死页面"
+        >
           <option :value="1000">1s</option>
           <option :value="3000">3s</option>
           <option :value="5000">5s</option>
@@ -263,7 +295,7 @@ const testModeHint = computed(() => {
         <div class="col-head">
           <span>参考答案（只读）</span>
           <span class="spacer" />
-          <span style="font-weight: 400; color: var(--text-faint); font-size: 11.5px">Monaco readonly</span>
+          <span class="col-note">Monaco readonly</span>
         </div>
         <CodeEditor :model-value="problem.solution" :read-only="true" language="javascript" />
       </div>
@@ -271,15 +303,13 @@ const testModeHint = computed(() => {
       <div v-if="status" class="run-status" :class="status.type">{{ status.text }}</div>
     </section>
 
-    <!-- 右栏：测试结果 + 代码对比 -->
+    <!-- 右栏：测试结果 -->
     <section class="col panel">
       <div class="tabs">
-        <button :class="{ active: rightTab === 'tests' }" @click="rightTab = 'tests'">测试结果</button>
-        <button :class="{ active: rightTab === 'diff' }" @click="rightTab = 'diff'">代码对比</button>
+        <span class="tab-label">测试结果</span>
       </div>
       <div class="col-body">
-        <TestResultList v-if="rightTab === 'tests'" :results="results" :loading="loading" />
-        <DiffPanel v-else :mine="code" :reference="problem.solution" />
+        <TestResultList :results="results" :loading="loading" />
       </div>
     </section>
   </div>

@@ -11,10 +11,23 @@
  *  - 顶栏高度是实测的（窄屏顶栏会换行变高），写进 --hb-head 供 sticky / scroll-margin 用。
  */
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import raw from '../data/index.js'
 import { difficultyClass } from '../utils/data.js'
 import { theme, toggleTheme } from '../composables/useStore.js'
 import CodeEditor from '../components/CodeEditor.vue'
+
+const route = useRoute()
+const router = useRouter()
+
+/* 首页 / 模式 快捷切换：顶栏在这一页是隐藏的，所以窄栏上自己放一个 */
+const HOME_PATH = '/'
+const PATTERN_PATH = '/pattern/no1_slidingwindow'
+const switchTarget = computed(() => (route.path === HOME_PATH ? PATTERN_PATH : HOME_PATH))
+const switchLabel = computed(() => (route.path === HOME_PATH ? '进入模式详情' : '回到首页'))
+function switchView() {
+  router.push(switchTarget.value)
+}
 
 const patterns = raw.patterns || []
 const TOTAL = patterns.reduce((n, p) => n + (p.problems || []).length, 0)
@@ -230,12 +243,17 @@ function foldOpen(key) {
   return openFolds.value.has(key)
 }
 
-/* ---------------- 顶栏高度实测 ---------------- */
+/* ---------------- 顶栏高度实测 ----------------
+   --hb-head：内容上方压着的东西有多高（手册页不显示全局顶栏 → 0）
+   --hb-bar ：手册页自己那条窄栏有多高（只有手机上有，用来算滚动定位的留白） */
 
 function measureHeader() {
   const h = document.querySelector('.app-header')
-  const v = h ? h.offsetHeight : 60
+  const v = h ? h.offsetHeight : 0
   document.documentElement.style.setProperty('--hb-head', `${v}px`)
+  const bar = document.querySelector('.hb-phone-bar')
+  const b = bar ? bar.offsetHeight : 0
+  document.documentElement.style.setProperty('--hb-bar', `${b}px`)
 }
 
 let resizeTimer = null
@@ -291,6 +309,9 @@ onBeforeUnmount(() => {
         ☰
       </button>
       <span class="hb-phone-title">精讲手册</span>
+      <button class="hb-switch-btn" :title="switchLabel" :aria-label="switchLabel" @click="switchView">
+        ⇄
+      </button>
       <button
         class="hb-theme-btn"
         :title="theme === 'dark' ? '切换到亮色' : '切换到暗色'"
@@ -311,6 +332,22 @@ onBeforeUnmount(() => {
           <button class="hb-drawer-close" aria-label="关闭目录" @click="closeDrawer">✕</button>
         </div>
         <div class="hb-side-inner">
+          <!-- 站点导航：全局顶栏在手册页是隐藏的，这里补上回去别的页面的入口 -->
+          <nav class="hb-site-nav">
+            <span class="hb-site-nav-title">导航</span>
+            <RouterLink class="hb-site-link" to="/" @click="closeDrawer">首页</RouterLink>
+            <RouterLink class="hb-site-link" to="/pattern/no1_slidingwindow" @click="closeDrawer">
+              模式
+            </RouterLink>
+            <button
+              class="hb-site-link hb-theme-toggle"
+              :title="theme === 'dark' ? '切换到亮色' : '切换到暗色'"
+              @click="toggleTheme()"
+            >
+              {{ theme === 'dark' ? '亮色主题' : '暗色主题' }}
+            </button>
+          </nav>
+
           <div class="hb-search-box">
             <span class="hb-search-icon">⌕</span>
             <input

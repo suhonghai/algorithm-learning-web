@@ -130,7 +130,7 @@ console.log('\n== 页面渲染冒烟测试 ==\n')
   assert('题目页有练习模式开关', html.includes('练习模式'))
   assert('题目页显示入口签名', html.includes('lengthOfLongestSubstring(s)'))
   assert('题目页显示 LeetCode 链接', html.includes('leetcode.cn'))
-  assert('题目页含测试结果 / 代码对比两个 tab', html.includes('测试结果') && html.includes('代码对比'))
+  assert('题目页右栏是测试结果（代码对比已移除）', html.includes('测试结果') && !html.includes('代码对比'))
 }
 
 /* 树题（helpers = TreeNode） */

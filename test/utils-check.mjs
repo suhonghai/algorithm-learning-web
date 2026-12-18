@@ -5,7 +5,6 @@
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
-import { diffLines, diffStats } from '../src/utils/diff.js'
 import { deepEqual, deserializeValue, formatValue } from '../src/utils/sandbox.js'
 import { templateCodeFor, canPractice } from '../src/utils/practice.js'
 
@@ -23,19 +22,6 @@ function assert(name, cond, extra) {
 }
 
 console.log('\n== 工具函数冒烟测试 ==\n')
-
-/* ---------- diff ---------- */
-{
-  const rows = diffLines('a\nb\nc', 'a\nx\nc')
-  assert('相同行标记为 same', rows.filter((r) => r.type === 'same').length === 2, JSON.stringify(rows))
-  assert('删除行被识别', rows.some((r) => r.type === 'del' && r.left === 'b'))
-  assert('新增行被识别', rows.some((r) => r.type === 'add' && r.right === 'x'))
-  const st = diffStats(rows)
-  assert('diff 统计正确', st.added === 1 && st.removed === 1, JSON.stringify(st))
-
-  const same = diffLines('x\ny', 'x\ny')
-  assert('完全一致时无增删', diffStats(same).added === 0 && diffStats(same).removed === 0)
-}
 
 /* ---------- deepEqual / deserializeValue / formatValue ---------- */
 {
