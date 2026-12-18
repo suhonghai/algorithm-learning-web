@@ -1,0 +1,30 @@
+{
+  "name": "algorithm-patterns-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "算法模式速学网站 —— Vue 3 + Vite，内置浏览器内 JS 代码沙箱运行器",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/sandbox-smoke.mjs && node test/utils-check.mjs && node test/realdata-check.mjs && node test/ssr-render.mjs",
+    "test:sandbox": "node test/sandbox-smoke.mjs",
+    "test:utils": "node test/utils-check.mjs",
+    "test:ssr": "node test/ssr-render.mjs",
+    "test:realdata": "node test/realdata-check.mjs",
+    "test:java": "node test/verify-java.mjs",
+    "test:e2e": "node test/browser-e2e.mjs",
+    "test:e2e:handbook": "node test/handbook-e2e.mjs"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.52.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^5.4.11",
+    "vite-plugin-monaco-editor": "^1.1.0"
+  }
+}

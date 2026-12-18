@@ -1,0 +1,70 @@
+{
+  "states": [
+    {
+      "name": "题目页：勾选练习模式",
+      "page": "problem-no1_slidingwindow-stage1-LeetCode_643",
+      "widths": [375, 390, 768],
+      "steps": [{ "click": ".editor-toolbar input[type=checkbox]" }]
+    },
+    {
+      "name": "题目页：显示参考答案",
+      "page": "problem-no1_slidingwindow-stage1-LeetCode_643",
+      "widths": [375, 390, 768, 1440],
+      "steps": [{ "click": ".editor-toolbar .btn:nth-of-type(3)" }]
+    },
+    {
+      "name": "题目页：代码对比面板",
+      "page": "problem-no1_slidingwindow-stage1-LeetCode_643",
+      "widths": [375, 390, 768],
+      "steps": [{ "click": ".tabs button:nth-of-type(2)" }]
+    },
+    {
+      "name": "题目页：切到亮色主题",
+      "page": "problem-no1_slidingwindow-stage1-LeetCode_643",
+      "widths": [375, 390, 768, 1440],
+      "steps": [{ "click": ".icon-btn" }]
+    },
+    {
+      "name": "手册页：展开答案（Monaco 只读）",
+      "page": "handbook",
+      "widths": [375, 390, 768, 1440],
+      "steps": [{ "click": ".hb-toggle" }]
+    },
+    {
+      "name": "手册页：点左侧菜单题号定位",
+      "page": "handbook",
+      "widths": [768, 1440],
+      "steps": [{ "click": ".hb-nav-item" }]
+    },
+    {
+      "name": "手册页：点目录条展开菜单（手机）",
+      "page": "handbook",
+      "widths": [375, 390],
+      "steps": [{ "click": ".hb-menu-toggle" }]
+    },
+    {
+      "name": "手册页：点遮罩收起抽屉（手机）",
+      "page": "handbook",
+      "widths": [375, 390],
+      "steps": [{ "click": ".hb-menu-toggle" }, { "click": ".hb-overlay" }]
+    },
+    {
+      "name": "手册页：点 ✕ 关闭抽屉（手机）",
+      "page": "handbook",
+      "widths": [375, 390],
+      "steps": [{ "click": ".hb-menu-toggle" }, { "click": ".hb-drawer-close" }]
+    },
+    {
+      "name": "手册页：点菜单项后抽屉自动收起（手机）",
+      "page": "handbook",
+      "widths": [375, 390],
+      "steps": [{ "click": ".hb-menu-toggle" }, { "click": ".hb-nav-item" }]
+    },
+    {
+      "name": "手册页：切到亮色主题",
+      "page": "handbook",
+      "widths": [375, 390, 768, 1440],
+      "steps": [{ "click": ".icon-btn" }]
+    }
+  ]
+}

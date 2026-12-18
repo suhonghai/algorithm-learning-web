@@ -1,0 +1,496 @@
+{
+  "generatedAt": "2026-12-18T03:22:31.607Z",
+  "repoRoot": "/Users/suesea/sueSea/algorithm-interview-patterns",
+  "sourceDir": "algorithm-interview-patterns/src/main/java",
+  "totalProblems": 73,
+  "totalPatterns": 11,
+  "patterns": [
+    {
+      "pattern": "no1_slidingwindow",
+      "no": 1,
+      "count": 8
+    },
+    {
+      "pattern": "no2_twopointertechnique",
+      "no": 2,
+      "count": 8
+    },
+    {
+      "pattern": "no3_bfs",
+      "no": 3,
+      "count": 6
+    },
+    {
+      "pattern": "no4_dfsbacktracking",
+      "no": 4,
+      "count": 7
+    },
+    {
+      "pattern": "no5_dynamicprogramming",
+      "no": 5,
+      "count": 7
+    },
+    {
+      "pattern": "no6_greedy",
+      "no": 6,
+      "count": 7
+    },
+    {
+      "pattern": "no7_binarysearch",
+      "no": 7,
+      "count": 7
+    },
+    {
+      "pattern": "no8_stack",
+      "no": 8,
+      "count": 7
+    },
+    {
+      "pattern": "no9_prefixsum",
+      "no": 9,
+      "count": 6
+    },
+    {
+      "pattern": "no10_unionfind",
+      "no": 10,
+      "count": 5
+    },
+    {
+      "pattern": "no11_topologicalsort",
+      "no": 11,
+      "count": 5
+    }
+  ],
+  "missingTitle": [],
+  "missingEntryFn": [],
+  "noTests": [],
+  "noDescription": [],
+  "missingUrl": [],
+  "missingDifficulty": [],
+  "skeletonFound": [
+    "no10_unionfind/stage1/LeetCode_547",
+    "no10_unionfind/stage1/LeetCode_684",
+    "no10_unionfind/stage2/LeetCode_990",
+    "no10_unionfind/stage3/LeetCode_399",
+    "no10_unionfind/stage4/LeetCode_765",
+    "no11_topologicalsort/stage1/LeetCode_207",
+    "no11_topologicalsort/stage1/LeetCode_210",
+    "no11_topologicalsort/stage2/LeetCode_802",
+    "no11_topologicalsort/stage3/LeetCode_310",
+    "no11_topologicalsort/stage4/LeetCode_329",
+    "no1_slidingwindow/stage1/LeetCode_438",
+    "no1_slidingwindow/stage1/LeetCode_643",
+    "no1_slidingwindow/stage2/LeetCode_1004",
+    "no1_slidingwindow/stage2/LeetCode_3",
+    "no1_slidingwindow/stage2/LeetCode_424",
+    "no1_slidingwindow/stage3/LeetCode_209",
+    "no1_slidingwindow/stage3/LeetCode_76",
+    "no1_slidingwindow/stage4/LeetCode_239",
+    "no2_twopointertechnique/stage1/LeetCode_125",
+    "no2_twopointertechnique/stage1/LeetCode_15",
+    "no2_twopointertechnique/stage1/LeetCode_167",
+    "no2_twopointertechnique/stage2/LeetCode_11",
+    "no2_twopointertechnique/stage2/LeetCode_75",
+    "no2_twopointertechnique/stage3/LeetCode_16",
+    "no2_twopointertechnique/stage3/LeetCode_42",
+    "no2_twopointertechnique/stage4/LeetCode_18",
+    "no3_bfs/stage1/LeetCode_102",
+    "no3_bfs/stage1/LeetCode_111",
+    "no3_bfs/stage2/LeetCode_200",
+    "no3_bfs/stage2/LeetCode_994",
+    "no3_bfs/stage3/LeetCode_127",
+    "no3_bfs/stage4/LeetCode_773",
+    "no4_dfsbacktracking/stage1/LeetCode_46",
+    "no4_dfsbacktracking/stage1/LeetCode_78",
+    "no4_dfsbacktracking/stage2/LeetCode_39",
+    "no4_dfsbacktracking/stage2/LeetCode_77",
+    "no4_dfsbacktracking/stage3/LeetCode_131",
+    "no4_dfsbacktracking/stage3/LeetCode_79",
+    "no4_dfsbacktracking/stage4/LeetCode_51",
+    "no5_dynamicprogramming/stage1/LeetCode_509",
+    "no5_dynamicprogramming/stage1/LeetCode_70",
+    "no5_dynamicprogramming/stage2/LeetCode_300",
+    "no5_dynamicprogramming/stage2/LeetCode_322",
+    "no5_dynamicprogramming/stage3/LeetCode_1143",
+    "no5_dynamicprogramming/stage3/LeetCode_416",
+    "no5_dynamicprogramming/stage4/LeetCode_72",
+    "no6_greedy/stage1/LeetCode_455",
+    "no6_greedy/stage1/LeetCode_605",
+    "no6_greedy/stage2/LeetCode_435",
+    "no6_greedy/stage2/LeetCode_55",
+    "no6_greedy/stage3/LeetCode_134",
+    "no6_greedy/stage3/LeetCode_45",
+    "no6_greedy/stage4/LeetCode_135",
+    "no7_binarysearch/stage1/LeetCode_35",
+    "no7_binarysearch/stage1/LeetCode_704",
+    "no7_binarysearch/stage2/LeetCode_33",
+    "no7_binarysearch/stage2/LeetCode_34",
+    "no7_binarysearch/stage3/LeetCode_153",
+    "no7_binarysearch/stage3/LeetCode_162",
+    "no7_binarysearch/stage4/LeetCode_4",
+    "no8_stack/stage1/LeetCode_155",
+    "no8_stack/stage1/LeetCode_20",
+    "no8_stack/stage2/LeetCode_496",
+    "no8_stack/stage2/LeetCode_739",
+    "no8_stack/stage3/LeetCode_394",
+    "no8_stack/stage3/LeetCode_84",
+    "no8_stack/stage4/LeetCode_85",
+    "no9_prefixsum/stage1/LeetCode_303",
+    "no9_prefixsum/stage1/LeetCode_724",
+    "no9_prefixsum/stage2/LeetCode_525",
+    "no9_prefixsum/stage2/LeetCode_560",
+    "no9_prefixsum/stage3/LeetCode_1109",
+    "no9_prefixsum/stage4/LeetCode_437"
+  ],
+  "skeletonMissing": [],
+  "skeletonStub": [
+    "no1_slidingwindow/stage2/LeetCode_1004",
+    "no1_slidingwindow/stage3/LeetCode_209",
+    "no1_slidingwindow/stage4/LeetCode_239",
+    "no2_twopointertechnique/stage1/LeetCode_15"
+  ],
+  "overridesApplied": [
+    "no11_topologicalsort/stage1/LeetCode_210",
+    "no11_topologicalsort/stage4/LeetCode_329",
+    "no2_twopointertechnique/stage1/LeetCode_125",
+    "no2_twopointertechnique/stage2/LeetCode_75",
+    "no3_bfs/stage1/LeetCode_102",
+    "no3_bfs/stage1/LeetCode_111",
+    "no4_dfsbacktracking/stage1/LeetCode_78",
+    "no7_binarysearch/stage2/LeetCode_34",
+    "no8_stack/stage1/LeetCode_155",
+    "no8_stack/stage1/LeetCode_20",
+    "no8_stack/stage4/LeetCode_85",
+    "no9_prefixsum/stage1/LeetCode_303",
+    "no9_prefixsum/stage4/LeetCode_437"
+  ],
+  "javaMissing": [],
+  "javaFromLocal": [
+    "no1_slidingwindow/stage2/LeetCode_1004",
+    "no1_slidingwindow/stage3/LeetCode_209",
+    "no1_slidingwindow/stage4/LeetCode_239"
+  ],
+  "javaRenamed": [
+    {
+      "id": "no10_unionfind/stage1/LeetCode_547",
+      "from": "unionFind",
+      "to": "findCircleNum"
+    },
+    {
+      "id": "no10_unionfind/stage1/LeetCode_684",
+      "from": "unionFind",
+      "to": "findRedundantConnection"
+    },
+    {
+      "id": "no10_unionfind/stage2/LeetCode_990",
+      "from": "unionFind",
+      "to": "eqArrays"
+    },
+    {
+      "id": "no10_unionfind/stage3/LeetCode_399",
+      "from": "unionFind",
+      "to": "calcEquation"
+    },
+    {
+      "id": "no10_unionfind/stage4/LeetCode_765",
+      "from": "unionFind",
+      "to": "coupleHolding"
+    },
+    {
+      "id": "no11_topologicalsort/stage1/LeetCode_207",
+      "from": "topologicalSort",
+      "to": "canFinish"
+    },
+    {
+      "id": "no11_topologicalsort/stage1/LeetCode_210",
+      "from": "topologicalSort",
+      "to": "findOrder"
+    },
+    {
+      "id": "no11_topologicalsort/stage2/LeetCode_802",
+      "from": "topologicalSort",
+      "to": "eventualSafeNodes"
+    },
+    {
+      "id": "no11_topologicalsort/stage3/LeetCode_310",
+      "from": "topologicalSort",
+      "to": "findShortestPath"
+    },
+    {
+      "id": "no11_topologicalsort/stage4/LeetCode_329",
+      "from": "topologicalSort",
+      "to": "longestIncreasingPath"
+    },
+    {
+      "id": "no1_slidingwindow/stage1/LeetCode_438",
+      "from": "slidingWindow",
+      "to": "findAnagrams"
+    },
+    {
+      "id": "no1_slidingwindow/stage2/LeetCode_3",
+      "from": "slidingWindow",
+      "to": "lengthOfLongestSubstring"
+    },
+    {
+      "id": "no1_slidingwindow/stage2/LeetCode_424",
+      "from": "slidingWindow",
+      "to": "characterReplacement"
+    },
+    {
+      "id": "no1_slidingwindow/stage3/LeetCode_76",
+      "from": "slidingWindow2",
+      "to": "minWindow"
+    },
+    {
+      "id": "no2_twopointertechnique/stage1/LeetCode_125",
+      "from": "twoPointer",
+      "to": "isPalindrome"
+    },
+    {
+      "id": "no2_twopointertechnique/stage1/LeetCode_15",
+      "from": "twoPointer",
+      "to": "threeSum"
+    },
+    {
+      "id": "no2_twopointertechnique/stage1/LeetCode_167",
+      "from": "twoPointer",
+      "to": "twoSum"
+    },
+    {
+      "id": "no2_twopointertechnique/stage2/LeetCode_11",
+      "from": "twoPointer",
+      "to": "maxArea"
+    },
+    {
+      "id": "no2_twopointertechnique/stage2/LeetCode_75",
+      "from": "twoPointer",
+      "to": "sortColors"
+    },
+    {
+      "id": "no2_twopointertechnique/stage3/LeetCode_16",
+      "from": "twoPointer",
+      "to": "threeSumClosest"
+    },
+    {
+      "id": "no2_twopointertechnique/stage3/LeetCode_42",
+      "from": "twoPointer",
+      "to": "trap"
+    },
+    {
+      "id": "no2_twopointertechnique/stage4/LeetCode_18",
+      "from": "twoPointer",
+      "to": "fourSum"
+    },
+    {
+      "id": "no3_bfs/stage1/LeetCode_102",
+      "from": "bfs",
+      "to": "levelOrder"
+    },
+    {
+      "id": "no3_bfs/stage1/LeetCode_111",
+      "from": "bfs",
+      "to": "minDepth"
+    },
+    {
+      "id": "no3_bfs/stage2/LeetCode_200",
+      "from": "bfs",
+      "to": "numIslands"
+    },
+    {
+      "id": "no3_bfs/stage2/LeetCode_994",
+      "from": "bfs",
+      "to": "orangesRotting"
+    },
+    {
+      "id": "no3_bfs/stage3/LeetCode_127",
+      "from": "bfs",
+      "to": "ladderLength"
+    },
+    {
+      "id": "no3_bfs/stage4/LeetCode_773",
+      "from": "bfs",
+      "to": "slidingPuzzle"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage1/LeetCode_46",
+      "from": "backtrack",
+      "to": "permute"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage1/LeetCode_78",
+      "from": "backtrack",
+      "to": "subsets"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage2/LeetCode_39",
+      "from": "backtrack",
+      "to": "combinationSum"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage2/LeetCode_77",
+      "from": "backtrack",
+      "to": "combine"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage3/LeetCode_131",
+      "from": "backtrack",
+      "to": "partition"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage3/LeetCode_79",
+      "from": "backtrack",
+      "to": "exist"
+    },
+    {
+      "id": "no4_dfsbacktracking/stage4/LeetCode_51",
+      "from": "backtrack",
+      "to": "solveNQueens"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage1/LeetCode_509",
+      "from": "dp",
+      "to": "fib"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage1/LeetCode_70",
+      "from": "dp",
+      "to": "climbStairs"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage2/LeetCode_300",
+      "from": "dp",
+      "to": "lengthOfLIS"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage2/LeetCode_322",
+      "from": "dp",
+      "to": "coinChange"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage3/LeetCode_1143",
+      "from": "dp",
+      "to": "lengthOfLCS"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage3/LeetCode_416",
+      "from": "dp",
+      "to": "canPartition"
+    },
+    {
+      "id": "no5_dynamicprogramming/stage4/LeetCode_72",
+      "from": "dp",
+      "to": "minDistance"
+    },
+    {
+      "id": "no6_greedy/stage1/LeetCode_455",
+      "from": "greedy",
+      "to": "findContentChildren"
+    },
+    {
+      "id": "no6_greedy/stage1/LeetCode_605",
+      "from": "greedy",
+      "to": "canPlaceFlowers"
+    },
+    {
+      "id": "no6_greedy/stage2/LeetCode_435",
+      "from": "greedy",
+      "to": "eraseOverlapIntervals"
+    },
+    {
+      "id": "no6_greedy/stage2/LeetCode_55",
+      "from": "greedy",
+      "to": "canJump"
+    },
+    {
+      "id": "no6_greedy/stage3/LeetCode_134",
+      "from": "greedy",
+      "to": "gasStation"
+    },
+    {
+      "id": "no6_greedy/stage3/LeetCode_45",
+      "from": "greedy",
+      "to": "jump"
+    },
+    {
+      "id": "no6_greedy/stage4/LeetCode_135",
+      "from": "greedy",
+      "to": "candy"
+    },
+    {
+      "id": "no7_binarysearch/stage1/LeetCode_35",
+      "from": "binarySearch",
+      "to": "search"
+    },
+    {
+      "id": "no7_binarysearch/stage1/LeetCode_704",
+      "from": "binarySearch",
+      "to": "search"
+    },
+    {
+      "id": "no7_binarysearch/stage2/LeetCode_33",
+      "from": "binarySearch",
+      "to": "search"
+    },
+    {
+      "id": "no7_binarysearch/stage2/LeetCode_34",
+      "from": "binarySearch",
+      "to": "searchRange"
+    },
+    {
+      "id": "no7_binarysearch/stage3/LeetCode_153",
+      "from": "binarySearch",
+      "to": "findMinInRotatedSortedArray"
+    },
+    {
+      "id": "no7_binarysearch/stage3/LeetCode_162",
+      "from": "binarySearch",
+      "to": "findPeakElement"
+    },
+    {
+      "id": "no7_binarysearch/stage4/LeetCode_4",
+      "from": "binarySearch",
+      "to": "findMedianSortedArrays"
+    },
+    {
+      "id": "no8_stack/stage1/LeetCode_20",
+      "from": "stackSolve",
+      "to": "isValid"
+    },
+    {
+      "id": "no8_stack/stage2/LeetCode_496",
+      "from": "stackSolve",
+      "to": "nextGreaterElement"
+    },
+    {
+      "id": "no8_stack/stage2/LeetCode_739",
+      "from": "stackSolve",
+      "to": "dailyTemperatures"
+    },
+    {
+      "id": "no8_stack/stage3/LeetCode_394",
+      "from": "stackSolve",
+      "to": "decodeString"
+    },
+    {
+      "id": "no8_stack/stage3/LeetCode_84",
+      "from": "stackSolve",
+      "to": "largestRectangleInHistogram"
+    },
+    {
+      "id": "no8_stack/stage4/LeetCode_85",
+      "from": "stackSolve",
+      "to": "maximalRectangle"
+    },
+    {
+      "id": "no9_prefixsum/stage3/LeetCode_1109",
+      "from": "difference",
+      "to": "corpFlightBookings"
+    },
+    {
+      "id": "no9_prefixsum/stage4/LeetCode_437",
+      "from": "prefixSum",
+      "to": "pathSum"
+    }
+  ],
+  "notes": []
+}
