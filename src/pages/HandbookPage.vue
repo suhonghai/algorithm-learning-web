@@ -332,21 +332,18 @@ onBeforeUnmount(() => {
           <button class="hb-drawer-close" aria-label="关闭目录" @click="closeDrawer">✕</button>
         </div>
         <div class="hb-side-inner">
-          <!-- 站点导航：全局顶栏在手册页是隐藏的，这里补上回去别的页面的入口 -->
-          <nav class="hb-site-nav">
-            <span class="hb-site-nav-title">导航</span>
-            <RouterLink class="hb-site-link" to="/" @click="closeDrawer">首页</RouterLink>
-            <RouterLink class="hb-site-link" to="/pattern/no1_slidingwindow" @click="closeDrawer">
-              模式
-            </RouterLink>
+          <!-- 左栏顶部（电脑/平板）：标题 + 主题切换。手机端窄栏已有标题和主题按钮，这里不重复。 -->
+          <div class="hb-side-head">
+            <span class="hb-side-title">精讲手册</span>
             <button
-              class="hb-site-link hb-theme-toggle"
-              :title="theme === 'dark' ? '切换到亮色' : '切换到暗色'"
+              class="hb-side-theme"
+              :title="theme === 'dark' ? '切换到亮色主题' : '切换到暗色主题'"
+              :aria-label="theme === 'dark' ? '切换到亮色主题' : '切换到暗色主题'"
               @click="toggleTheme()"
             >
-              {{ theme === 'dark' ? '亮色主题' : '暗色主题' }}
+              {{ theme === 'dark' ? '☀' : '☾' }}
             </button>
-          </nav>
+          </div>
 
           <div class="hb-search-box">
             <span class="hb-search-icon">⌕</span>

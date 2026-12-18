@@ -147,11 +147,10 @@
       ]
     },
     {
-      "name": "顶栏：打开手机菜单",
+      "name": "顶栏：⇄ 切换到模式详情（手机）",
       "page": [
         "",
-        "pattern-no1_slidingwindow",
-        "problem-no1_slidingwindow-stage1-LeetCode_643"
+        "pattern-no1_slidingwindow"
       ],
       "widths": [
         375,
@@ -159,65 +158,7 @@
       ],
       "steps": [
         {
-          "click": ".menu-toggle"
-        }
-      ]
-    },
-    {
-      "name": "顶栏：点遮罩收起抽屉（手机）",
-      "page": [
-        "",
-        "pattern-no1_slidingwindow",
-        "problem-no1_slidingwindow-stage1-LeetCode_643"
-      ],
-      "widths": [
-        375,
-        390
-      ],
-      "steps": [
-        {
-          "click": ".menu-toggle"
-        },
-        {
-          "click": ".app-overlay"
-        }
-      ]
-    },
-    {
-      "name": "顶栏：点 ✕ 关闭抽屉（手机）",
-      "page": [
-        "",
-        "pattern-no1_slidingwindow",
-        "problem-no1_slidingwindow-stage1-LeetCode_643"
-      ],
-      "widths": [
-        375,
-        390
-      ],
-      "steps": [
-        {
-          "click": ".menu-toggle"
-        },
-        {
-          "click": ".app-drawer-close"
-        }
-      ]
-    },
-    {
-      "name": "顶栏：点菜单项后抽屉自动收起（手机）",
-      "page": [
-        ""
-      ],
-      "widths": [
-        375,
-        390
-      ],
-      "steps": [
-        {
-          "click": ".menu-toggle"
-        },
-        {
-          "click": ".app-drawer-nav a"
+          "click": ".switch-btn"
         }
       ]
     },

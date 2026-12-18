@@ -1088,32 +1088,45 @@ select {
   display: none;
 }
 
-/* 抽屉 / 左栏顶部的「站点导航」（全局顶栏在手册页隐藏了，这里补入口） */
-.hb-site-nav {
+/* 左栏顶部（电脑/平板）：标题 + 主题切换。
+   手机端窄栏已经有标题和主题按钮，这里藏掉避免重复。 */
+.hb-side-head {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
-.hb-site-nav-title {
-  font-size: 12px;
-  color: var(--text-faint);
-  padding: 2px 6px 4px;
-}
-.hb-site-link {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 6px;
+.hb-side-title {
+  font-size: 14px;
+  font-weight: 700;
   color: var(--text);
-  border-radius: 5px;
-  font-size: 13.5px;
 }
-.hb-site-link:hover {
-  background: var(--bg-elev-2);
+.hb-side-theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hb-side-theme:hover {
+  border-color: var(--accent);
   color: var(--accent);
-  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .hb-side-head {
+    display: none;
+  }
 }
 
 /* ---------------- 右侧正文 ---------------- */
@@ -1965,21 +1978,4 @@ select {
   }
 }
 
-/* 手册页桌面端的主题切换：全局顶栏在这一页隐藏了，窄栏又只在手机上显示，
-   所以桌面/平板上必须在这里给一个入口。 */
-.hb-theme-toggle {
-  background: transparent;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  color: inherit;
-}
-.hb-theme-toggle:hover {
-  color: var(--text);
-}
-@media (max-width: 767px) {
-  .hb-theme-toggle {
-    display: none;
-  }
-}
+/* 手册页桌面端的主题切换入口已挪到左栏顶部（.hb-side-head）。 */
